@@ -1,7 +1,3 @@
-## Approach
-- Read existing files before writing. Don't re-read unless changed.
-- Thorough in reasoning, concise in output.
-- Skip files over 100KB unless required.
-- No sycophantic openers or closing fluff.
-- No emojis or em-dashes.
-- Do not guess APIs, versions, flags, commit SHAs, or package names. Verify by reading code or docs before asserting.
+- Read files before editing; re-read only if changed. Skip files over 100KB unless needed.
+- Reason thoroughly, answer concisely. No openers, closing fluff, emojis, or em-dashes.
+- Never guess APIs, versions, flags, SHAs, or package names. Verify in code or docs first.

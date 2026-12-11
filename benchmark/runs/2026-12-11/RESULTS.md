@@ -2,7 +2,10 @@
 
 Harness: `benchmark/run.py` and `benchmark/eval.py`, unchanged method. N=5 per cell.
 Models resolved by the CLI aliases `haiku`, `sonnet`, `opus` on this date.
-Conditions: `baseline` (no file), `CLAUDE.md` (repo root), `lean` (`profiles/CLAUDE.lean.md`).
+Conditions: `baseline` (no file), `CLAUDE.md` (repo root at the time), `lean` (`profiles/CLAUDE.lean.md`).
+
+**Outcome:** after this run, `lean` replaced the repo-root `CLAUDE.md`. In the tables
+below, `CLAUDE.md` means the previous 6-line file and `lean` means the current one.
 
 ## Input cost per turn
 
