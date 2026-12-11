@@ -172,7 +172,9 @@ def render(records, judged):
     for r in records:
         g[(r["model"], r["prompt_id"], r["condition"])].append(r)
     models = sorted({r["model"] for r in records})
-    conds = ["baseline", "CLAUDE.md"]
+    # baseline first, then every other condition in first-seen order (variants included)
+    conds = ["baseline"] + list(dict.fromkeys(
+        r["condition"] for r in records if r["condition"] != "baseline"))
 
     out = ["# Semantic evaluation — did the rules change behavior without losing signal?\n",
            "Per cell: % of runs exhibiting each marker (lower is better for unwanted traits), "

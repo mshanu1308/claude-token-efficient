@@ -1,0 +1,3 @@
+- Read files before editing; re-read only if changed. Skip files over 100KB unless needed.
+- Reason thoroughly, answer concisely. No openers, closing fluff, emojis, or em-dashes.
+- Never guess APIs, versions, flags, SHAs, or package names. Verify in code or docs first.
