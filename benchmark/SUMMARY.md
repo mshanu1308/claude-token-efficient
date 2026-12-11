@@ -7,7 +7,19 @@ Metric: mean output tokens per prompt (word count in parens).
 
 Raw per-run data: `benchmark/raw-{haiku,sonnet,opus}.jsonl`. Per-model tables: `benchmark/report-*.md`.
 
-## Total output tokens, baseline to CLAUDE.md (current minimal profile)
+## Latest run (2026-12-11): current 3-line CLAUDE.md
+
+Full data and method: `benchmark/runs/2026-12-11/RESULTS.md`. Mean output tokens per prompt, summed over T1-T5, N=5.
+
+| Model  | Baseline | Current CLAUDE.md | Previous 6-line CLAUDE.md |
+|--------|----------|-------------------|---------------------------|
+| haiku  | 4169 | 4395 **+5%** (flat excl. T4) | 4297 **+3%** |
+| sonnet | 3510 | 2814 **-20%** | 3154 **-10%** |
+| opus   | 4136 | 3430 **-17%** | 3956 **-4%** |
+
+Input cost per turn: 229 tokens (current) vs 253 (previous). Accuracy and key-point unchanged across all models.
+
+## 2026-06 run: baseline to CLAUDE.md (previous 6-line profile)
 
 | Model  | All 5 prompts | T1-T3,T5 only (excl. T4 format test) | Cost (base to file) |
 |--------|---------------|--------------------------------------|---------------------|
@@ -31,7 +43,7 @@ The compressed profile drops fabrication and re-read guards in exchange for shor
 
 ## Findings (directional, single-session means, output varies run-to-run)
 
-1. **The published 63% reduction does not reproduce on the current minimal CLAUDE.md.**
+1. **The published 63% reduction does not reproduce on the minimal CLAUDE.md (either version).**
    Real effect ranges from ~-2% (haiku) to -11% (opus, excl. T4). It does reproduce with `profiles/CLAUDE.compressed.md` on opus (-62%).
 
 2. **Effect scales with the model's default verbosity.** Opus, the chattiest baseline, has the most to trim. Haiku barely moves on the minimal profile.
